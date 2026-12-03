@@ -239,17 +239,19 @@
       return {cah:cah,mgh:mgh,th:th,meq:th/50.04,dh:th/17.85,fh:th/10,gpg:th/17.12};
     }
   };
+  window.AQFMT=function(v){return fmt(v)};
   function fmt(v){if(typeof v==="string")return v;if(v===undefined||!isFinite(v))return"—";var a=Math.abs(v);return v.toLocaleString("en-US",{maximumFractionDigits:a>=100?0:a>=10?1:2})}
   document.querySelectorAll("[data-tool]").forEach(function(box){
     var fn=CALC[box.getAttribute("data-tool")]; if(!fn)return;
     var ins=box.querySelectorAll("[data-k]"), ex=box.parentNode.querySelector(".tool-extra");
     function run(){
-      var v={},s={},ok=true;
+      var v={},s={},sl={},ok=true;
       ins.forEach(function(x){var k=x.getAttribute("data-k");
-        if(x.tagName==="SELECT"){s[k]=x.value;return}
+        if(x.tagName==="SELECT"){s[k]=x.value;sl[k]=x.options[x.selectedIndex].text;return}
         var n=parseFloat(x.value), z=x.hasAttribute("data-zero");
         if(isNaN(n)||n<0||(!z&&n===0))ok=false; v[k]=n});
       var r={}; if(ok){try{r=fn(v,s)}catch(e){ok=false}}
+      box._st={ok:ok,v:v,s:s,sl:sl,r:r,fmt:fmt};
       box.querySelectorAll("[data-o]").forEach(function(o){o.textContent=fmt(r[o.getAttribute("data-o")])});
       var nt=box.querySelector(".tool-note"); if(nt){nt.textContent=ok?(r._note||""):"راجع القيم: لازم تكون أرقام موجبة.";nt.style.display=nt.textContent?"block":"none"}
       if(ex){ex.innerHTML=ok&&r._html?r._html:"";ex.style.display=ex.innerHTML?"block":"none";
