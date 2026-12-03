@@ -253,3 +253,8 @@ html,body{overflow-x:hidden}
 .v3d-save{position:absolute;bottom:10px;right:12px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;z-index:2}
 .v3d-save:hover{background:var(--blue)}
 .v3d-stage{background:radial-gradient(ellipse at 40% 30%,#ffffff,#e3eaf1)}
+
+.brand .logo-img{height:46px;width:auto;display:block}
+.logo-pill{background:#fff;border-radius:12px;padding:8px 12px;display:inline-flex}
+.logo-pill .logo-img{height:40px}
+@media (max-width:600px){.brand .logo-img{height:38px}}
