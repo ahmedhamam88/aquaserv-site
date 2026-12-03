@@ -1,0 +1,27 @@
+# AQUASERV EGYPT — إعدادات السيرفر (Apache / cPanel)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# التحويل لـ https شغال (اتفعّل 2026-12-03)
+# (ملف التحديث aq-deploy مستثنى عشان التحديث التلقائي ما يقفش)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{REQUEST_URI} !^/aq-deploy-
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain image/svg+xml application/xml text/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 90 days"
+  ExpiresByType image/svg+xml "access plus 90 days"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
