@@ -20,7 +20,7 @@ img,svg{max-width:100%;display:block}
 .topbar a{color:#fff}
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.site-header .container{display:flex;align-items:center;gap:20px;min-height:92px}
+.site-header .container{display:flex;align-items:center;gap:20px;min-height:74px}
 .brand{display:flex;align-items:center;gap:10px;direction:ltr}
 .brand svg{width:42px;height:42px}
 .brand .wm{white-space:nowrap;font-family:"Exo 2",sans-serif;font-weight:800;font-size:22px;letter-spacing:.5px;line-height:1}
@@ -254,9 +254,7 @@ html,body{overflow-x:hidden}
 .v3d-save:hover{background:var(--blue)}
 .v3d-stage{background:radial-gradient(ellipse at 40% 30%,#ffffff,#e3eaf1)}
 
-.brand .logo-img{height:68px;width:auto;display:block}
-.footer-logo{display:inline-flex}
-.footer-logo .logo-img{height:58px}
-@media (max-width:1400px){.brand .logo-img{height:60px}}
-@media (max-width:1180px){.brand .logo-img{height:56px}}
-@media (max-width:600px){.brand .logo-img{height:46px}}
+.brand .logo-img{height:46px;width:auto;display:block}
+.logo-pill{background:#fff;border-radius:12px;padding:8px 12px;display:inline-flex}
+.logo-pill .logo-img{height:40px}
+@media (max-width:600px){.brand .logo-img{height:38px}}
