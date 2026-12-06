@@ -9,7 +9,7 @@
   var STEEL=[500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2500,2800,3000,3200,3500];
   // رؤوس التحكم: المقاس، أقصى تصرف م³/س، أقصى قطر فيزل بالبوصة، فتحة الفيزل
   var HEADS=[{s:'3/4"',q:2,d:14,t:'2.5"-8NPSM'},{s:'1"',q:4.5,d:24,t:'2.5"-8NPSM'},{s:'1.5"',q:10,d:36,t:'4"-8UN'},{s:'2"',q:20,d:48,t:'4"-8UN'},{s:'3"',q:40,d:63,t:'فلانشة 6"'}];
-  // جداول GLEGG للغسيل العكسي حسب درجة الحرارة (gpm/ft2) لكل مدى 10°F بداية من 32°F
+  // جداول الغسيل العكسي حسب درجة الحرارة (gpm/ft2) لكل مدى 10°F بداية من 32°F
   var BW_IX=[4,4.5,5,6,7,7.5,8,8.5,9], BW_MMF=[9.5,11.8,14.2,16.0,18.5,20.7,22.9,25.0], BW_GAC=[7.2,8.4,9.7,11.0,12.8,14.3,16.0,17.8];
   function bwRate(tbl,tc){var f=tc*9/5+32, k=f<40?0:Math.floor((f-40)/10)+1; k=Math.max(0,Math.min(tbl.length-1,k)); return tbl[k]*2.4448}
   var GPM=2.4448; // 1 gpm/ft2 = 2.4448 م/س
@@ -178,11 +178,11 @@
       var saltR=resin*i.salt/1000, store=saltR*i.nstore, brineL=Math.ceil(store/1.2*1.3/50)*50;
       var vVes=vs.A*vs.depth*(1+i.fb/100), wBw=vVes, wBr=saltR/0.10/1.07/1000, wDis=vol, wRin=vol*5.68, wTot=wBw+wBr+wDis+wRin;
       var c=control(s.ctl, vs, qv, qbw, nt, true, i.vv, s.brand), w=[];
-      if(rdep<0.91) w.push("عمق الريزن أقل من 36 بوصة (0.91 م) — الحد الأدنى في GLEGG: قلل عدد مرات التجديد أو اختار فيزل أطول.");
+      if(rdep<0.91) w.push("عمق الريزن أقل من 36 بوصة (0.91 م) — أقل من الحد الأدنى في معايير التصميم: قلل عدد مرات التجديد أو اختار فيزل أطول.");
       if(vact<2*GPM) w.push("السرعة أقل من 2 gpm/ft² (4.9 م/س): خطر توزيع غير منتظم (Channeling).");
       if(bvh>40) w.push("السرعة الحجمية أعلى من 5 gpm/ft³ (40 حجم ريزن/ساعة).");
-      if(i.hrs/i.regen<8) w.push("مدة التشغيل بين التجديدات أقل من 8 ساعات — الحد الأدنى في GLEGG.");
-      return {resin:resin,thr:resin*i.cap/i.th,vessel:vs.name,vact:vact,rdep:rdep,bwr:bwr,qbw:qbw,saltr:saltR,wtot:wTot,brine:brineL,ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير GLEGG للسوفتنر.",
+      if(i.hrs/i.regen<8) w.push("مدة التشغيل بين التجديدات أقل من 8 ساعات — أقل من الحد الأدنى في معايير التصميم.");
+      return {resin:resin,thr:resin*i.cap/i.th,vessel:vs.name,vact:vact,rdep:rdep,bwr:bwr,qbw:qbw,saltr:saltR,wtot:wTot,brine:brineL,ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير تصميم السوفتنر.",
         _v3d:(VZ=viz(vs,[{n:"رمل دعم",s:"1–2 مم",d:0.1,kg:vs.A*0.1*1600,c:"#cdb98f"},{n:"ريزن كاتيوني",s:"0.3–1.2 مم",d:rdep,kg:resin*0.82,c:"#d99a2b"}],"ارتفاع حر "+i.fb+"% للتمدد",c,s.ctl.indexOf("auto")>0)).data,
         _html:VZ.html+vesselTable(vs,'<tr><td>عمق الريزن</td><td>'+fmt(rdep)+' م ('+fmt(resin*0.82)+' كجم) + طبقة دعم 0.1 م</td></tr><tr><td>السرعة الحجمية</td><td>'+fmt(bvh)+' حجم ريزن/ساعة</td></tr><tr><td>عدد الفيزلات</td><td>'+nd+' شغال'+(nt>nd?' + 1 احتياطي':'')+'</td></tr>')+c.html+
         '<h3>التجديد (لكل فيزل)</h3><table><thead><tr><th>الخطوة</th><th>التصرف م³/س</th><th>كمية المياه م³</th><th>الأساس</th></tr></thead><tbody>'+
@@ -200,24 +200,24 @@
       L.forEach(function(l){l.kg=A*l.d*l.rho*1000});
       var T=layersTable(A,L,i.bag), c=control(s.ctl, vs, qv, qbw, i.n, false, i.vv, s.brand), w=[];
       if(i.n<2) w.push("فلتر واحد: المحطة هتقف وقت الغسيل العكسي.");
-      if(vact>6*GPM) w.push("السرعة أعلى من التشغيل العادي في GLEGG (5–6 gpm/ft² = 12–15 م/س).");
-      if(rbw>9*GPM) w.push("السرعة أثناء غسيل فلتر أعلى من 9 gpm/ft² (22 م/س) — الحد الأقصى في GLEGG: زوّد عدد الفلاتر.");
-      if(ra>0&&(ra<0.45||rs<0.3||rgn<0.15)) w.push("الطبقة الفعالة أقل من الحد الأدنى في GLEGG (أنثراسيت 18\", رمل 12\", جارنت 6\").");
-      return {vessel:vs.name,vact:vact,rbw:rbw,bwr:bwr,qbw:qbw,wt:T.tot/1000,ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير GLEGG للفلاتر المالتي ميديا.",
+      if(vact>6*GPM) w.push("السرعة أعلى من التشغيل العادي (5–6 gpm/ft² = 12–15 م/س).");
+      if(rbw>9*GPM) w.push("السرعة أثناء غسيل فلتر أعلى من 9 gpm/ft² (22 م/س) — زوّد عدد الفلاتر.");
+      if(ra>0&&(ra<0.45||rs<0.3||rgn<0.15)) w.push("الطبقة الفعالة أقل من الحد الأدنى (أنثراسيت 18\", رمل 12\", جارنت 6\").");
+      return {vessel:vs.name,vact:vact,rbw:rbw,bwr:bwr,qbw:qbw,wt:T.tot/1000,ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير تصميم الفلاتر المالتي ميديا.",
         _v3d:(VZ=viz(vs,L,"ارتفاع حر "+i.fb+"% (تمدد الطبقة الفعالة)",c,s.ctl.indexOf("auto")>0)).data,
-        _html:VZ.html+'<h3>الميديا لكل فلتر</h3>'+T.html+'<p class="mini">طبقات الزلط ثابتة: 10–20 مم 15 سم، 6–10 مم 10 سم، 3–6 مم 10 سم، 2–4 مم 10 سم (إجمالي 45 سم). الطبقة الفعالة حسب GLEGG بند 4.3. الإجمالي لكل الفلاتر: '+fmt(T.tot*i.n)+' كجم. الكثافات (طن/م³): زلط 1.7، جارنت 2.3، رمل 1.6، أنثراسيت 0.75. الغسيل العكسي '+fmt(bwr)+' م/س عند '+i.t+'°م (جدول GLEGG 4.3-2).</p>'+vesselTable(vs)+c.html};
+        _html:VZ.html+'<h3>الميديا لكل فلتر</h3>'+T.html+'<p class="mini">طبقات الزلط ثابتة: 10–20 مم 15 سم، 6–10 مم 10 سم، 3–6 مم 10 سم، 2–4 مم 10 سم (إجمالي 45 سم). الطبقة الفعالة حسب معايير التصميم. الإجمالي لكل الفلاتر: '+fmt(T.tot*i.n)+' كجم. الكثافات (طن/م³): زلط 1.7، جارنت 2.3، رمل 1.6، أنثراسيت 0.75. الغسيل العكسي '+fmt(bwr)+' م/س عند '+i.t+'°م.</p>'+vesselTable(vs)+c.html};
     },
     "carbon-filter-calculator":function(i,s){
       var qv=i.q/i.n, vol=qv*i.ebct/60;
       var vs=pickVessel(qv/(i.v||1e9), vol, 0, i.fb/100, SUP_D, {minAct:0.91}), A=vs.A, vact=qv/A, cdep=vs.act, ebct=A*cdep/qv*60, bwr=bwRate(BW_GAC,i.t), qbw=A*bwr;
       var L=SUPPORT.slice(); L.push({n:"كربون نشط محبب",s:"8×30",d:cdep,rho:0.48,c:"#1d1f22"}); L.forEach(function(l){l.kg=A*l.d*l.rho*1000});
       var T=layersTable(A,L,i.bag), wc=A*cdep*480, c=control(s.ctl, vs, qv, qbw, i.n, false, i.vv, s.brand), w=[];
-      if(cdep<0.91) w.push("عمق الكربون أقل من 36 بوصة (0.91 م) — الحد الأدنى في GLEGG: زوّد زمن التلامس.");
-      if(cdep>2.74) w.push("عمق الكربون أكبر من 9 قدم (2.74 م) — الحد الأقصى في GLEGG.");
-      if(i.ebct<3.74) w.push("زمن التلامس أقل من 3.75 دقيقة (أكتر من 2 gpm/ft³) — الحد في GLEGG لإزالة الكلور.");
-      return {cvol:vol,vessel:vs.name,vact:vact,ebct:ebct,bwr:bwr,qbw:qbw,wc:wc,bags:Math.ceil(wc/i.bag),ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير GLEGG لفلاتر الكربون.",
+      if(cdep<0.91) w.push("عمق الكربون أقل من 36 بوصة (0.91 م) — أقل من الحد الأدنى في معايير التصميم: زوّد زمن التلامس.");
+      if(cdep>2.74) w.push("عمق الكربون أكبر من 9 قدم (2.74 م) — أكبر من الحد الأقصى في معايير التصميم.");
+      if(i.ebct<3.74) w.push("زمن التلامس أقل من 3.75 دقيقة (أكتر من 2 gpm/ft³) — أقل من الحد المطلوب لإزالة الكلور.");
+      return {cvol:vol,vessel:vs.name,vact:vact,ebct:ebct,bwr:bwr,qbw:qbw,wc:wc,bags:Math.ceil(wc/i.bag),ctl:c.label,_note:w.length?w.join(" • "):"مطابق لمعايير تصميم فلاتر الكربون.",
         _v3d:(VZ=viz(vs,L,"ارتفاع حر "+i.fb+"% (تمدد الكربون)",c,s.ctl.indexOf("auto")>0)).data,
-        _html:VZ.html+'<h3>الميديا لكل فلتر</h3>'+T.html+'<p class="mini">طبقات الزلط ثابتة (45 سم). عمق الكربون من زمن التلامس حسب GLEGG بند 4.4. كثافة الكربون 480 كجم/م³ والزلط 1.7 طن/م³. الغسيل العكسي '+fmt(bwr)+' م/س عند '+i.t+'°م (جدول GLEGG 4.4-2).</p>'+vesselTable(vs)+c.html};
+        _html:VZ.html+'<h3>الميديا لكل فلتر</h3>'+T.html+'<p class="mini">طبقات الزلط ثابتة (45 سم). عمق الكربون من زمن التلامس حسب معايير التصميم. كثافة الكربون 480 كجم/م³ والزلط 1.7 طن/م³. الغسيل العكسي '+fmt(bwr)+' م/س عند '+i.t+'°م.</p>'+vesselTable(vs)+c.html};
     },
     "chemical-dosing-calculator":function(i){
       var kgh=i.q*i.dose/(i.conc/100)/1000, lh=kgh/i.dens, pump=lh/(i.dil/100);

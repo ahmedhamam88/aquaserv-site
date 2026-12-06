@@ -1,4 +1,4 @@
-/* AQUASERV — رسم ثلاثي الأبعاد واقعي للفيزل (قطاع مفتوح بأسلوب GLEGG) — Three.js r128 */
+/* AQUASERV — رسم ثلاثي الأبعاد واقعي للفيزل (قطاع مفتوح) — Three.js r128 */
 (function(){
   var cur=null, texCache={};
   function disposeCur(){ if(!cur) return; cancelAnimationFrame(cur.raf); cur.ro&&cur.ro.disconnect();
