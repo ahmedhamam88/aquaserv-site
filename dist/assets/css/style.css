@@ -258,3 +258,36 @@ html,body{overflow-x:hidden}
 .logo-pill{background:#fff;border-radius:12px;padding:8px 12px;display:inline-flex}
 .logo-pill .logo-img{height:40px}
 @media (max-width:600px){.brand .logo-img{height:38px}}
+
+/* طلب العرض الفني + شات الموقع (leads.js) */
+[hidden]{display:none!important}
+.no-scroll{overflow:hidden}
+.offer-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:18px 22px;background:#eef8fc;border:1px solid #bfe3f0;border-radius:var(--radius)}
+.offer-bar b{display:block;color:var(--navy);font-size:18px}.offer-bar span{color:var(--muted);font-size:15px}
+.offer-dlg{position:fixed;inset:0;z-index:90;background:rgba(10,37,64,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.offer-card{position:relative;background:#fff;border-radius:var(--radius);padding:26px;width:min(640px,100%)}
+.offer-card h2{font-size:22px}.offer-card>p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.offer-x{position:absolute;top:12px;inset-inline-end:14px;width:40px;height:40px;border:0;background:var(--bg);border-radius:50%;font-size:24px;line-height:1;cursor:pointer;color:var(--navy)}
+.offer-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.offer-form label{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}
+.offer-form input,.offer-form select{width:100%;height:46px;border:1px solid #cfdbe5;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:#fff}
+.offer-form .btn,.offer-form p{grid-column:1/-1;justify-content:center}
+.offer-err{color:#b3261e;font-size:14.5px;font-weight:700}.offer-err:empty{display:none}
+.offer-priv{font-size:13.5px;color:var(--muted);text-align:center}
+.aq-chat-btn{position:fixed;bottom:22px;inset-inline-start:20px;z-index:60;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px;border:0;border-radius:27px;background:var(--navy);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.aq-chat-btn:hover{background:var(--blue)}.aq-chat-btn svg{width:26px;height:26px}
+.aq-badge{background:var(--orange);border-radius:12px;min-width:24px;height:24px;padding:0 6px;font-style:normal;font-size:13px;display:grid;place-items:center}
+.aq-chat{position:fixed;bottom:88px;inset-inline-start:20px;z-index:80;width:360px;max-width:calc(100vw - 24px);height:min(540px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(10,37,64,.35);border:1px solid var(--line)}
+.aq-chat-h{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 16px}
+.aq-chat-h b{display:block;font-size:16.5px;line-height:1.4}.aq-chat-h small{color:#cfe3f1;font-size:13px;line-height:1.4;display:block}
+.aq-chat-h button{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.aq-chat-log{flex:1;overflow-y:auto;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+.aq-m{max-width:86%;padding:9px 13px;border-radius:14px;font-size:15.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.aq-m.them{align-self:flex-start;background:#fff;border:1px solid var(--line)}.aq-m.me{align-self:flex-end;background:var(--blue);color:#fff}
+.aq-sys{font-size:13.5px;color:var(--muted);text-align:center}
+.aq-chat-f{padding:10px 12px;border-top:1px solid var(--line)}
+.aq-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.aq-who small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.4}
+.aq-chat-f input,.aq-chat-f textarea{width:100%;border:1px solid #cfdbe5;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;resize:none;line-height:1.5}
+.aq-row{display:flex;gap:8px;align-items:stretch}.aq-row .btn{padding:0 16px}.aq-row .btn:disabled{opacity:.6}
+@media (max-width:600px){.offer-form{grid-template-columns:1fr}.offer-card{padding:20px}.offer-bar .btn{width:100%;justify-content:center}.aq-chat-btn span{display:none}.aq-chat-btn{padding:0 14px}.aq-who{grid-template-columns:1fr}
+.aq-chat{inset:0;width:100%;max-width:none;height:100%;height:100dvh;border-radius:0;border:0}.chat-open{overflow:hidden}}
